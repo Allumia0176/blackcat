@@ -17,6 +17,10 @@ final class Settings {
     var openShortcut: Shortcut? {
         didSet { save(openShortcut, "openShortcut"); onShortcutsChange?() }
     }
+    // Ouvre la note jetable. ⌃Y par défaut.
+    var noteShortcut: Shortcut? {
+        didSet { save(noteShortcut, "noteShortcut"); onShortcutsChange?() }
+    }
     // Ferme la fenêtre des tâches (l'app reste en fond). Échap par défaut.
     var closeShortcut: Shortcut? {
         didSet { save(closeShortcut, "closeShortcut") }
@@ -62,6 +66,7 @@ final class Settings {
         appearance = Appearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .auto
         correctShortcut = Self.load("correctShortcut", fallback: .correctDefault)
         openShortcut = Self.load("openShortcut", fallback: .openDefault)
+        noteShortcut = Self.load("noteShortcut", fallback: .noteDefault)
         closeShortcut = Self.load("closeShortcut", fallback: .closeDefault)
         apiKey = Keychain.read()
         launchAtLogin = SMAppService.mainApp.status == .enabled

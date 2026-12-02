@@ -68,6 +68,10 @@ struct SettingsView: View {
                     SegmentedPicker(selection: $settings.menuTaskCount, label: L("Tasks shown in the cat menu", "Tâches affichées dans le menu du chat"),
                                     options: [(0, L("None", "Aucune")), (3, "3"), (5, "5"), (10, "10")])
                 }
+                SettingSection(L("Quick Note", "Note jetable"))
+                SettingRow(L("Shortcut to open a quick note", "Raccourci pour ouvrir une note jetable")) {
+                    ShortcutField(shortcut: $settings.noteShortcut)
+                }
             }
             .frame(maxWidth: 540)
         }
