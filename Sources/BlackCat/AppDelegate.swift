@@ -8,6 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let store = TaskStore()
     private lazy var mainWindow = MainWindowController(settings: settings, store: store)
     private lazy var scratchNote = ScratchNoteController(settings: settings)
+    private lazy var screenCapture = ScreenCaptureController(settings: settings)
     private var statusItem: NSStatusItem?
     private var cat: CatIcon?
 
@@ -77,6 +78,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         HotKeys.register(.correct, settings.correctShortcut) { [weak self] in self?.correctSelection() }
         HotKeys.register(.open, settings.openShortcut) { [weak self] in self?.mainWindow.show(.tasks) }
         HotKeys.register(.note, settings.noteShortcut) { [weak self] in self?.scratchNote.show() }
+        HotKeys.register(.capture, settings.captureShortcut) { [weak self] in self?.screenCapture.start() }
     }
 
     // Reconstruit à chaque ouverture, pour afficher les raccourcis du moment.
@@ -86,6 +88,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item(L("Correct Selection", "Corriger la sélection"), #selector(correctFromMenu), settings.correctShortcut))
         menu.addItem(item(L("Open BlackCat", "Ouvrir BlackCat"), #selector(openTasks), settings.openShortcut))
         menu.addItem(item(L("Quick Note", "Note jetable"), #selector(openNote), settings.noteShortcut))
+        menu.addItem(item(L("Capture Screen", "Capturer l'écran"), #selector(openCapture), settings.captureShortcut))
         let prefs = NSMenuItem(title: L("Settings…", "Réglages…"), action: #selector(openSettings), keyEquivalent: ",")
         prefs.target = self
         menu.addItem(prefs)
@@ -134,6 +137,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func openSettings() { showAfterMenu(.settings) }
     @objc private func openNote() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in self?.scratchNote.show() }
+    }
+
+    // Le menu doit avoir disparu de l'écran avant la capture.
+    @objc private func openCapture() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.screenCapture.start() }
     }
 
     private func showAfterMenu(_ page: WindowModel.Page) {

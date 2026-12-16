@@ -21,6 +21,23 @@ final class Settings {
     var noteShortcut: Shortcut? {
         didSet { save(noteShortcut, "noteShortcut"); onShortcutsChange?() }
     }
+    // Capture d'écran annotée. ⌃⌥S par défaut.
+    var captureShortcut: Shortcut? {
+        didSet { save(captureShortcut, "captureShortcut"); onShortcutsChange?() }
+    }
+    // Retenus d'une capture à l'autre : style des traits, panneau ouvert ou replié, police et taille du texte.
+    var captureStyle: String {
+        didSet { defaults.set(captureStyle, forKey: "captureStyle") }
+    }
+    var capturePanelOpen: Bool {
+        didSet { defaults.set(capturePanelOpen, forKey: "capturePanelOpen") }
+    }
+    var captureFont: Int {
+        didSet { defaults.set(captureFont, forKey: "captureFont") }
+    }
+    var captureTextSize: Double {
+        didSet { defaults.set(captureTextSize, forKey: "captureTextSize") }
+    }
     // Ferme la fenêtre des tâches (l'app reste en fond). Échap par défaut.
     var closeShortcut: Shortcut? {
         didSet { save(closeShortcut, "closeShortcut") }
@@ -68,6 +85,11 @@ final class Settings {
         openShortcut = Self.load("openShortcut", fallback: .openDefault)
         noteShortcut = Self.load("noteShortcut", fallback: .noteDefault)
         closeShortcut = Self.load("closeShortcut", fallback: .closeDefault)
+        captureShortcut = Self.load("captureShortcut", fallback: .captureDefault)
+        captureStyle = defaults.string(forKey: "captureStyle") ?? "net"
+        capturePanelOpen = defaults.object(forKey: "capturePanelOpen") as? Bool ?? true
+        captureFont = defaults.object(forKey: "captureFont") as? Int ?? 0
+        captureTextSize = defaults.object(forKey: "captureTextSize") as? Double ?? 36
         apiKey = Keychain.read()
         launchAtLogin = SMAppService.mainApp.status == .enabled
         explainSeconds = defaults.object(forKey: "explainSeconds") as? Int ?? 60

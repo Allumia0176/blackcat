@@ -9,6 +9,7 @@ struct Shortcut: Codable, Equatable {
     static let correctDefault = Shortcut(keyCode: UInt32(kVK_ANSI_C), modifiers: NSEvent.ModifierFlags([.control, .option]).rawValue)
     static let openDefault = Shortcut(keyCode: UInt32(kVK_ANSI_T), modifiers: NSEvent.ModifierFlags([.control, .option]).rawValue)
     static let noteDefault = Shortcut(keyCode: UInt32(kVK_ANSI_Y), modifiers: NSEvent.ModifierFlags.control.rawValue)
+    static let captureDefault = Shortcut(keyCode: UInt32(kVK_ANSI_S), modifiers: NSEvent.ModifierFlags([.control, .option]).rawValue)
     static let closeDefault = Shortcut(keyCode: UInt32(kVK_Escape), modifiers: 0)
 
     var flags: NSEvent.ModifierFlags { NSEvent.ModifierFlags(rawValue: modifiers) }

@@ -72,6 +72,10 @@ struct SettingsView: View {
                 SettingRow(L("Shortcut to open a quick note", "Raccourci pour ouvrir une note jetable")) {
                     ShortcutField(shortcut: $settings.noteShortcut)
                 }
+                SettingSection("Capture")
+                SettingRow(L("Shortcut to capture the screen", "Raccourci pour capturer l'écran")) {
+                    ShortcutField(shortcut: $settings.captureShortcut)
+                }
             }
             .frame(maxWidth: 540)
         }

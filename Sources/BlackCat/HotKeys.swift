@@ -4,7 +4,7 @@ import Carbon.HIToolbox
 // et ne demandent aucune autorisation.
 @MainActor
 enum HotKeys {
-    enum Action: UInt32 { case correct = 1, open = 2, note = 3 }
+    enum Action: UInt32 { case correct = 1, open = 2, note = 3, capture = 4 }
 
     private static var refs: [Action: EventHotKeyRef] = [:]
     private static var handlers: [Action: () -> Void] = [:]
